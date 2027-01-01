@@ -1988,11 +1988,13 @@ class RenderSuperSliverList extends RenderSliverMultiBoxAdaptor
           : pixels - getViewport()!.offset.pixels;
       if (correction.abs() > _kTargetTolerance) {
         ++layoutPass.correctionCount;
+        ++_extentManager.targetLayouts;
         geometry = SliverGeometry(scrollOffsetCorrection: correction);
         childManager.didFinishLayout();
         return;
       }
       if (_leadingSpaceChanged) {
+        ++_extentManager.targetLayouts;
         _relayoutWithNewLeadingSpace();
         return;
       }
@@ -2570,12 +2572,14 @@ class RenderSuperSliverList extends RenderSliverMultiBoxAdaptor
         if (correction.abs() > _kTargetTolerance) {
           if (layoutPass.correctionCount < layoutPass.maxCorrectionCount) {
             ++layoutPass.correctionCount;
+            ++_extentManager.targetLayouts;
             geometry = SliverGeometry(scrollOffsetCorrection: correction);
             childManager.didFinishLayout();
             return;
           }
           _markNeedsLayoutDelayed(layoutPass);
         } else if (_leadingSpaceChanged) {
+          ++_extentManager.targetLayouts;
           _relayoutWithNewLeadingSpace();
           return;
         } else {
