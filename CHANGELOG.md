@@ -1,3 +1,12 @@
+## 0.2.6
+
+* Add `ListController.targetLayouts`, a count of the layout passes that moved
+  the viewport toward a requested target (`jumpToIndex`, the final landing of
+  `scrollToIndex`, the initial index). Comparing it between two
+  `ScrollMetricsNotification`s tells a requested jump from a correction of
+  estimated extents, for example for a scrollbar that keeps its thumb still
+  while only estimates change.
+
 ## 0.2.5
 
 * Apply zero- or negative-duration pixel and item animations immediately
